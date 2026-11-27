@@ -1,6 +1,6 @@
 # Library Management System
 
-A Java 21 library administration system with two entry points: the original Swing desktop client and a Spring Boot browser application. Both use the same MySQL/JDBC service layer for authenticated administration, catalog and student management, issue/return workflows, configurable late fees, payment history, reports, and CSV export.
+A Java 21 library management system with two entry points: the original Swing desktop client and a Spring Boot browser application. The web app uses Spring MVC, Spring Security, Spring Data JPA/Hibernate for student accounts and book discovery, and the existing transactional JDBC layer for circulation records.
 
 ## Browser application and deployment
 
@@ -60,7 +60,16 @@ For a local Docker build, run `docker build -t library-management-system .`, the
 
    Alternatively set `LIBRARY_DB_URL`, `LIBRARY_DB_USER`, and `LIBRARY_DB_PASSWORD` in the process environment. Environment variables take precedence.
 
-The SQL script creates the database and all required tables, including `fine_payments` to retain each payment. It inserts example books, students, a default 14-day loan period, and a $1.00 daily fine. It intentionally does not insert a default admin or plaintext password: on the first launch, create the administrator in the setup screen. Passwords are stored as salted PBKDF2-HMAC-SHA256 hashes.
+The SQL script creates the database and all required tables, including account fields on the existing `students` table and `fine_payments` to retain each payment. It inserts example books, students, a default 14-day loan period, and a $1.00 daily fine. It intentionally does not insert a default admin or plaintext password: on the first launch, create the administrator in the setup screen. Admin passwords use salted PBKDF2-HMAC-SHA256; student passwords use BCrypt.
+
+For databases created before student accounts were added, run `database/migrations/V2__student_accounts.sql` once in MySQL Workbench. It adds missing columns to `students` and `books` without replacing tables or changing `student_id` foreign keys. A student can claim an existing admin-created student row only when both the student ID and email match.
+
+### Student accounts
+
+- Register at `/student-register.html` and sign in at `/student-login.html`; student login is separate from administrator login.
+- Student sessions have `ROLE_STUDENT`; admin APIs require `ROLE_ADMIN`. Student transaction APIs derive the student ID from the authenticated session and do not accept caller-selected student IDs.
+- Browse and search only available books. Issue/return/fine data are read-only to students; profile edits are limited to name, phone and address.
+- Password reset is enabled only when SMTP is configured. Set `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM`, and `APP_BASE_URL` as environment variables. Reset tokens are random, stored hashed, expire in 30 minutes, and are single-use. Without SMTP, the forgot-password endpoint still returns the same generic response but does not issue a token.
 
 ## Build and run
 
@@ -101,4 +110,4 @@ The JAR includes the runtime dependencies. For local database settings, keep `li
 
 ## Validation and tests
 
-`mvn test` runs the unit tests for input validation and due-date calculations. The issue, return, inventory, and payment operations use JDBC transactions and prepared statements. For a full workflow check after MySQL setup, create an admin, add/edit/search/delete an unreferenced book and student, issue an available book, return it, record a partial and final payment where applicable, inspect the reports, then log out. Deleting records referenced by history is intentionally blocked by foreign keys.
+`mvn test` runs unit and H2-backed web integration tests for registration, BCrypt login, duplicate rejection, profile/password changes, student data isolation, role boundaries and browser pages. The issue, return, inventory, and payment operations use JDBC transactions and prepared statements. Live MySQL workflow testing still requires a configured MySQL account and the base schema or migration above. Deleting records referenced by history is intentionally blocked by foreign keys.

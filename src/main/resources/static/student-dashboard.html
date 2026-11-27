@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#183653"><title>Student dashboard | Library Desk</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"><link href="/student.css" rel="stylesheet"><script src="/student-dashboard.js" defer></script></head>
+<body class="student-dashboard-page">
+<div class="student-app">
+  <aside class="student-sidebar">
+    <a class="student-brand" href="/student-dashboard.html"><span class="brand-symbol">L<span>.</span></span><span>LIBRARY DESK<small>STUDENT PORTAL</small></span></a>
+    <div class="member-label">YOUR LIBRARY</div>
+    <nav id="studentNav" class="student-nav" aria-label="Student dashboard navigation">
+      <button class="student-nav-item active" data-view="dashboard"><i class="bi bi-grid-1x2"></i>Dashboard</button>
+      <button class="student-nav-item" data-view="books"><i class="bi bi-journal-bookmark"></i>Browse books</button>
+      <button class="student-nav-item" data-view="search"><i class="bi bi-search"></i>Search books</button>
+      <button class="student-nav-item" data-view="issues"><i class="bi bi-arrow-left-right"></i>My issued books</button>
+      <button class="student-nav-item" data-view="returns"><i class="bi bi-check2-circle"></i>My returned books</button>
+      <button class="student-nav-item" data-view="fines"><i class="bi bi-receipt"></i>My fines</button>
+      <button class="student-nav-item" data-view="profile"><i class="bi bi-person-vcard"></i>My profile</button>
+      <button class="student-nav-item" data-view="password"><i class="bi bi-shield-lock"></i>Change password</button>
+    </nav>
+    <div class="student-sidebar-bottom"><div class="signed-student"><span class="student-avatar" id="avatarInitials">S</span><span><small>STUDENT ACCOUNT</small><strong id="sidebarStudentName">Student</strong></span></div><button id="studentLogout" class="student-logout"><i class="bi bi-box-arrow-left"></i>Sign out</button><a class="admin-return" href="/">Library staff access</a></div>
+  </aside>
+  <main class="student-main">
+    <header class="student-topbar"><div><p class="eyebrow" id="studentKicker">MEMBER OVERVIEW</p><h1 id="studentPageTitle">Dashboard</h1></div><div class="student-top-right"><span class="member-status"><i></i>Account active</span><span id="studentToday" class="student-date"></span></div></header>
+    <div id="studentPageContent" class="student-content"><div class="loading-box">Loading your library account…</div></div>
+  </main>
+</div>
+<div id="studentToast" class="student-toast" role="status" aria-live="polite"></div>
+</body></html>

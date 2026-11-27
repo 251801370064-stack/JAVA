@@ -18,6 +18,7 @@ public class WebAuthenticationFilter extends OncePerRequestFilter {
         String path = request.getRequestURI();
         return !path.startsWith(request.getContextPath() + "/api/")
                 || path.startsWith(request.getContextPath() + "/api/auth/")
+            || path.startsWith(request.getContextPath() + "/api/student/")
                 || path.equals(request.getContextPath() + "/api/health");
     }
 

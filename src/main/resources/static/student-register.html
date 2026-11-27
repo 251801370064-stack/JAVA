@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183653"><title>Create student account | Library Desk</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="/student.css" rel="stylesheet"><script src="/student-common.js" defer></script><script src="/student-register.js" defer></script>
+</head>
+<body class="student-auth-page">
+  <main class="auth-layout">
+    <aside class="auth-aside">
+      <a class="student-brand" href="/"><span class="brand-symbol">L<span>.</span></span><span>LIBRARY DESK</span></a>
+      <p class="eyebrow">YOUR LIBRARY, IN REACH</p><h1>Make room<br>for what’s next.</h1>
+      <p class="aside-copy">Create a student account to browse the collection and keep your reading history close.</p>
+      <div class="aside-rule"></div><p class="aside-foot">STUDENT SERVICES <span>·</span> MEMBER ACCESS</p>
+    </aside>
+    <section class="auth-content">
+      <div class="auth-card register-card">
+        <p class="eyebrow text-primary">STUDENT MEMBERSHIP</p><h2>Create your account</h2><p class="text-secondary mb-4">Use your official student ID and matching email on file.</p>
+        <div id="formMessage" class="alert d-none" role="alert"></div>
+        <form id="registerForm" class="row g-3" novalidate>
+          <div class="col-md-6"><label class="form-label" for="fullName">Full name</label><div class="input-with-icon"><i class="bi bi-person"></i><input id="fullName" name="fullName" class="form-control" autocomplete="name" maxlength="140" required></div><div class="invalid-feedback">Enter your full name.</div></div>
+          <div class="col-md-6"><label class="form-label" for="studentId">Student ID / roll number</label><div class="input-with-icon"><i class="bi bi-card-text"></i><input id="studentId" name="studentId" class="form-control" maxlength="30" required></div><div class="invalid-feedback">Enter your student ID.</div></div>
+          <div class="col-md-6"><label class="form-label" for="email">Email address</label><div class="input-with-icon"><i class="bi bi-envelope"></i><input id="email" name="email" type="email" class="form-control" autocomplete="email" maxlength="180" required></div><div class="invalid-feedback">Enter a valid email address.</div></div>
+          <div class="col-md-6"><label class="form-label" for="phone">Phone number</label><div class="input-with-icon"><i class="bi bi-telephone"></i><input id="phone" name="phone" type="tel" class="form-control" autocomplete="tel" pattern="\+?[0-9][0-9\s().-]{6,19}" required></div><div class="invalid-feedback">Enter a valid phone number.</div></div>
+          <div class="col-md-6"><label class="form-label" for="department">Department</label><div class="input-with-icon"><i class="bi bi-building"></i><input id="department" name="department" class="form-control" maxlength="120" required></div><div class="invalid-feedback">Enter your department.</div></div>
+          <div class="col-md-3"><label class="form-label" for="yearOfStudy">Year of study</label><select id="yearOfStudy" name="yearOfStudy" class="form-select" required><option value="">Choose…</option><option>Year 1</option><option>Year 2</option><option>Year 3</option><option>Year 4</option><option>Year 5</option><option>Graduate</option></select><div class="invalid-feedback">Choose your year.</div></div>
+          <div class="col-md-3"><label class="form-label" for="gender">Gender <span class="optional">Optional</span></label><select id="gender" name="gender" class="form-select"><option value="">Prefer not to say</option><option>Female</option><option>Male</option><option>Non-binary</option><option>Self-describe</option></select></div>
+          <div class="col-12"><label class="form-label" for="address">Address</label><div class="input-with-icon"><i class="bi bi-geo-alt"></i><input id="address" name="address" class="form-control" autocomplete="street-address" maxlength="255" required></div><div class="invalid-feedback">Enter your address.</div></div>
+          <div class="col-md-6"><label class="form-label" for="password">Password</label><div class="password-wrap"><input id="password" name="password" type="password" class="form-control" autocomplete="new-password" minlength="10" maxlength="72" required><button class="password-toggle" type="button" data-toggle-password="password" aria-label="Show password"><i class="bi bi-eye"></i></button></div><div class="form-text">At least 10 characters.</div><div class="invalid-feedback">Use at least 10 characters.</div></div>
+          <div class="col-md-6"><label class="form-label" for="confirmPassword">Confirm password</label><div class="password-wrap"><input id="confirmPassword" name="confirmPassword" type="password" class="form-control" autocomplete="new-password" minlength="10" maxlength="72" required><button class="password-toggle" type="button" data-toggle-password="confirmPassword" aria-label="Show password"><i class="bi bi-eye"></i></button></div><div class="invalid-feedback">Passwords must match.</div></div>
+          <div class="col-12 d-grid mt-4"><button id="registerButton" class="btn btn-primary btn-lg" type="submit"><span class="button-label">Register account</span><span class="spinner-border spinner-border-sm ms-2 d-none" aria-hidden="true"></span></button></div>
+        </form>
+        <p class="auth-switch">Already have an account? <a href="/student-login.html">Login here</a></p>
+        <p class="back-link"><a href="/"><i class="bi bi-arrow-left"></i> Library administrator access</a></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -8,19 +8,27 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Properties;
+import javax.sql.DataSource;
 
 public final class DatabaseConnection {
     private static final Properties PROPERTIES = loadProperties();
+    private static volatile DataSource dataSource;
 
     private DatabaseConnection() {
     }
 
     public static Connection getConnection() throws SQLException {
+        DataSource configuredDataSource = dataSource;
+        if (configuredDataSource != null) return configuredDataSource.getConnection();
         String url = value("LIBRARY_DB_URL", "db.url",
                 defaultUrl());
         String user = value("LIBRARY_DB_USER", "db.user", environmentOr("MYSQLUSER", "root"));
         String password = value("LIBRARY_DB_PASSWORD", "db.password", environmentOr("MYSQLPASSWORD", ""));
         return DriverManager.getConnection(url, user, password);
+    }
+
+    public static void useDataSource(DataSource configuredDataSource) {
+        dataSource = configuredDataSource;
     }
 
     private static String defaultUrl() {

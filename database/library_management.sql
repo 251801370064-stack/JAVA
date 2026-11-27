@@ -19,6 +19,7 @@ CREATE TABLE IF NOT EXISTS books (
     price DECIMAL(10,2) NOT NULL DEFAULT 0.00,
     quantity INT NOT NULL,
     available_quantity INT NOT NULL,
+    cover_image_url VARCHAR(1000) NULL,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT chk_books_price CHECK (price >= 0),
     CONSTRAINT chk_books_quantity CHECK (quantity >= 0),
@@ -33,6 +34,12 @@ CREATE TABLE IF NOT EXISTS students (
     department VARCHAR(120) NOT NULL DEFAULT '',
     academic_year VARCHAR(30) NOT NULL DEFAULT '',
     address VARCHAR(255) NOT NULL DEFAULT '',
+    gender VARCHAR(30) NULL,
+    password_hash VARCHAR(100) NULL,
+    role VARCHAR(20) NOT NULL DEFAULT 'STUDENT',
+    account_status VARCHAR(20) NOT NULL DEFAULT 'ACTIVE',
+    reset_token_hash CHAR(64) NULL,
+    reset_token_expires_at DATETIME NULL,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
